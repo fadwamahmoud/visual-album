@@ -1,0 +1,54 @@
+# Builds the album and publishes it to GitHub Pages on every push to main.
+# Tracks are committed only encrypted (tracks/*.mp3.enc); the TRACK_PASSPHRASE secret unlocks them all at build time.
+# Without the secret the site still deploys, just without the Play track buttons.
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - name: Decrypt the tracks
+        env:
+          TRACK_PASSPHRASE: ${{ secrets.TRACK_PASSPHRASE }}
+        run: |
+          if [ -z "$TRACK_PASSPHRASE" ]; then echo "::warning::TRACK_PASSPHRASE is not set; deploying without the tracks"; exit 0; fi
+          mkdir -p public/tracks
+          for f in tracks/*.mp3.enc; do
+            openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -in "$f" -out "public/tracks/$(basename "$f" .enc)" -pass env:TRACK_PASSPHRASE
+          done
+      - run: npm run build
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Visual Album</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400&display=swap">
+<style>
+/* Layout: a title and a track list on empty ground, in the pieces' own ink. */
+:root{--ground:#d3d7d8;--ink:#15191c;--quiet:#566066;--ui:"Zen Kaku Gothic New","Hiragino Sans",system-ui,sans-serif}
+body{margin:0;min-height:100vh;display:grid;place-content:center;background:var(--ground);color:var(--ink);font:400 16px/1.4 var(--ui);
+  padding:max(24px,env(safe-area-inset-top,0px)) max(24px,env(safe-area-inset-right,0px)) max(24px,env(safe-area-inset-bottom,0px)) max(24px,env(safe-area-inset-left,0px))}
+h1{font-weight:400;font-size:20px;margin:0 0 32px}
+ol{list-style:none;margin:0;padding:0;counter-reset:n}
+li{counter-increment:n}
+a{display:flex;gap:20px;padding:12px 0;color:var(--quiet);text-decoration:none}
+a::before{content:counter(n,decimal-leading-zero);font-variant-numeric:tabular-nums}
+a:hover{color:var(--ink)}
+:focus-visible{outline:1px solid var(--ink);outline-offset:4px}
+</style>
+</head>
+<body>
+<main>
+<h1>Visual Album</h1>
+<ol>
+  <li><a href="./pieces/rings-that-grow/">Rings That Grow</a></li>
+</ol>
+</main>
+</body>
+</html>

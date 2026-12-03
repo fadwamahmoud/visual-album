@@ -1,0 +1,5 @@
+node_modules
+dist
+*.local
+# plain tracks never go in the repo: only tracks/*.mp3.enc does (see README > Tracks)
+public/tracks/
