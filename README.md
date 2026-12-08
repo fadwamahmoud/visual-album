@@ -5,6 +5,7 @@ A concept visual album: one generative three.js piece per track, driven by its m
 | # | Piece | Folder |
 |---|---|---|
 | 01 | Rings That Grow | [`pieces/rings-that-grow`](pieces/rings-that-grow/README.md) |
+| 02 | Land and Mountains | [`pieces/land-and-mountains`](pieces/land-and-mountains/README.md) |
 
 ```bash
 npm install
