@@ -6,7 +6,11 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:
 nav{position:fixed;inset:auto 0 0;display:flex;justify-content:center;
   padding-block:12px calc(20px + env(safe-area-inset-bottom,0px));
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-button{font:inherit;color:var(--quiet);background:none;border:0;padding:14px 10px;cursor:pointer}
+button{font:inherit;color:var(--quiet);background:none;border:0;padding:14px 10px;cursor:pointer;
+  text-shadow:0 0 3px var(--ground),0 0 3px var(--ground),0 0 6px var(--ground)} /* keeps the words readable over the lines */
 button:hover{color:var(--ink)}
 :focus-visible{outline:1px solid var(--ink)}
 #fail{position:fixed;inset:45% 24px auto;text-align:center}
+/* the reel: the drawing keeps an Instagram Reel's 9:16 frame, as large as the window allows */
+[data-frame=reel] canvas{inset:0;margin:auto;width:min(100vw,100dvh*9/16);height:min(100dvh,100vw*16/9)}
+[data-frame=reel] body{background:#000}

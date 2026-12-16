@@ -1,5 +1,5 @@
 # Builds the album and publishes it to GitHub Pages on every push to main.
-# Tracks are committed only encrypted (tracks/*.mp3.enc); the TRACK_PASSPHRASE secret unlocks them all at build time.
+# Tracks are committed only encrypted (tracks/*.enc); the TRACK_PASSPHRASE secret unlocks them all at build time.
 # Without the secret the site still deploys, just without the Play track buttons.
 name: Deploy to GitHub Pages
 
@@ -34,7 +34,7 @@ jobs:
         run: |
           if [ -z "$TRACK_PASSPHRASE" ]; then echo "::warning::TRACK_PASSPHRASE is not set; deploying without the tracks"; exit 0; fi
           mkdir -p public/tracks
-          for f in tracks/*.mp3.enc; do
+          for f in tracks/*.enc; do
             openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -in "$f" -out "public/tracks/$(basename "$f" .enc)" -pass env:TRACK_PASSPHRASE
           done
       - run: npm run build

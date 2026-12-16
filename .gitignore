@@ -1,5 +1,7 @@
 node_modules
 dist
 *.local
-# plain tracks never go in the repo: only tracks/*.mp3.enc does (see README > Tracks)
+# plain tracks never go in the repo: only tracks/*.enc does (see README > Tracks)
 public/tracks/
+# rendered reels (pieces/land-and-mountains/render.js): big, and made again at will
+renders/
